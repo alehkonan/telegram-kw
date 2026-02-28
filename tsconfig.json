@@ -1,15 +1,15 @@
 {
-  "compilerOptions": {
-    "module": "NodeNext",
-    "target": "ESNext",
-    "lib": ["ESNext"],
-    "types": ["node"],
-    "strict": true,
-    "noEmit": true,
-    "erasableSyntaxOnly": true,
-    "allowImportingTsExtensions": true,
-    "paths": {
-      "#*": ["./*"],
-    },
-  },
+	"compilerOptions": {
+		"module": "NodeNext",
+		"target": "ESNext",
+		"lib": ["ESNext"],
+		"types": ["node"],
+		"strict": true,
+		"noEmit": true,
+		"erasableSyntaxOnly": true,
+		"allowImportingTsExtensions": true,
+		"paths": {
+			"#*": ["./*"]
+		}
+	}
 }

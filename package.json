@@ -1,13 +1,14 @@
 {
-  "private": true,
-  "type": "module",
-  "imports": {
-    "#*": "./*"
-  },
-  "scripts": {
-    "start": "node --experimental-strip-types app/index.ts"
-  },
-  "devDependencies": {
-    "@types/node": "^22.15.35"
-  }
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#*": "./*"
+	},
+	"scripts": {
+		"start": "node --experimental-strip-types app/index.ts"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.4",
+		"@types/node": "22.15.35"
+	}
 }

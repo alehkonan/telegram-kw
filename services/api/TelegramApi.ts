@@ -1,3 +1,1 @@
-export class TelegramApi {
-  constructor() {}
-}
+export class TelegramApi {}
