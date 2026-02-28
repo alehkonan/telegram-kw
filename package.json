@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#*": "./*"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types app/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.35"
+  }
+}

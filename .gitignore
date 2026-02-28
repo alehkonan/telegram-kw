@@ -1,0 +1,8 @@
+.zed
+.vscode
+.cursor
+
+/node_modules
+
+.env*
+!.env.example
