@@ -1,10 +1,14 @@
-export type ResponseData<Result> = {
-	ok: boolean;
-	result?: Result;
-	description?: string;
-	error_code?: number;
-	parameters?: ResponseParameters;
-};
+export type ResponseData<Result> =
+	| {
+			ok: true;
+			result: Result;
+	  }
+	| {
+			ok: false;
+			description: string;
+			error_code?: number;
+			parameters?: ResponseParameters;
+	  };
 
 export type ResponseParameters = {
 	/** The group has been migrated to a supergroup with the specified identifier */

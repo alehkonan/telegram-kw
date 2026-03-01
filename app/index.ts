@@ -6,4 +6,7 @@ import { TelegramBot } from "#modules/telegram/TelegramBot.ts";
 const apiClient = new TelegramApiClient(getEnv("TG_BOT_TOKEN"));
 export const telegramBot = new TelegramBot(new TelegramApi(apiClient));
 
+const ok = await telegramBot.ping();
+if (!ok) process.exit(1);
+
 telegramBot.start();
