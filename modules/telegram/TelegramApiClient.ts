@@ -27,7 +27,7 @@ export class TelegramApiClient {
 		return response;
 	}
 
-	async parseJson<Result>(response: Response) {
+	async parseResponse<Result>(response: Response) {
 		try {
 			const data = await response.json();
 			return data as ResponseData<Result>;

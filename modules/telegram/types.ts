@@ -17,6 +17,27 @@ export type ResponseParameters = {
 	retry_after?: number;
 };
 
+export type SendMessageParams = {
+	/** Unique identifier for the target chat or username of the target channel (in the format `@channelusername`) */
+	chat_id: string | number;
+	/** Text of the message to be sent, 1-4096 characters after entities parsing */
+	text: string;
+	/** A JSON-serialized list of special entities that appear in message text */
+	entities?: MessageEntity[];
+	/** Sends the message silently. Users will receive a notification with no sound */
+	disable_notification?: boolean;
+	/** Protects the contents of the sent message from forwarding and saving */
+	protect_content?: boolean;
+	/** Unique identifier of the message effect to be added to the message; for private chats only */
+	message_effect_id?: string;
+	/** Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user */
+	reply_markup?:
+		| InlineKeyboardMarkup
+		| ReplyKeyboardMarkup
+		| ReplyKeyboardRemove
+		| ForceReply;
+};
+
 export type Update = {
 	update_id: number;
 	message?: Message;
@@ -261,4 +282,74 @@ export type PollAnswer = {
 	user?: User;
 	/** 0-based identifiers of chosen answer options. May be empty if the vote was retracted */
 	option_ids: number[];
+};
+
+export type InlineKeyboardMarkup = {
+	/** Array of button rows, each represented by an Array of InlineKeyboardButton objects */
+	inline_keyboard: InlineKeyboardButton[][];
+};
+
+type ButtonStyle = "danger" | "success" | "primary";
+
+export type InlineKeyboardButton = {
+	/** Label text on the button */
+	text: string;
+	/** If omitted, then an app-specific style is used */
+	style?: ButtonStyle;
+} & (
+	| {
+			/**HTTP or tg:// URL to be opened when the button is pressed */
+			url: string;
+	  }
+	| {
+			/** Data to be sent in a callback query to the bot when the button is pressed, 1-64 bytes */
+			callback_data: string;
+	  }
+);
+
+type ReplyKeyboardMarkup = {
+	keyboard: KeyboardButton[][];
+	/**
+	 * Requests clients to always show the keyboard when the regular keyboard is hidden
+	 * @default false the custom keyboard can be hidden and opened with a keyboard icon
+	 */
+	is_persistent?: boolean;
+	/**
+	 * Requests clients to resize the keyboard vertically for optimal fit
+	 * @default false the custom keyboard is always of the same height as the app's standard keyboard
+	 */
+	resize_keyboard?: boolean;
+	/**
+	 * Requests clients to hide the keyboard as soon as it's been used. The keyboard will still be available, but clients will automatically display the usual letter-keyboard in the chat - the user can press a special button in the input field to see the custom keyboard again
+	 * @default false
+	 */
+	one_time_keyboard?: boolean;
+	/** The placeholder to be shown in the input field when the keyboard is active; 1-64 characters */
+	input_field_placeholder?: string;
+};
+
+type KeyboardButton =
+	| string
+	| {
+			text: string;
+			/** If omitted, then an app-specific style is used */
+			style?: ButtonStyle;
+			/** If True, the user's phone number will be sent as a contact when the button is pressed. Available in private chats only */
+			request_contact?: boolean;
+			/** If True, the user's current location will be sent when the button is pressed. Available in private chats only */
+			request_location?: boolean;
+	  };
+
+type ReplyKeyboardRemove = {
+	/** Requests clients to remove the custom keyboard (user will not be able to summon this keyboard */
+	remove_keyboard: true;
+	selective: boolean;
+};
+
+type ForceReply = {
+	/** Shows reply interface to the user, as if they manually selected the bot's message and tapped 'Reply' */
+	force_reply: true;
+	/** The placeholder to be shown in the input field when the reply is active; 1-64 characters */
+	input_field_placeholder?: string;
+	selective?: boolean;
 };

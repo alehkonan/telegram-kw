@@ -1,5 +1,11 @@
 import type { TelegramApiClient } from "./TelegramApiClient.ts";
-import type { GetUpdatesParams, Update, User } from "./types.ts";
+import type {
+	GetUpdatesParams,
+	Message,
+	SendMessageParams,
+	Update,
+	User,
+} from "./types.ts";
 
 export class TelegramApi {
 	#apiClient: TelegramApiClient;
@@ -14,13 +20,19 @@ export class TelegramApi {
 	 */
 	async getMe() {
 		const response = await this.#apiClient.request("/getMe");
-		const data = await this.#apiClient.parseJson<User>(response);
+		const data = await this.#apiClient.parseResponse<User>(response);
 		return data;
 	}
 
 	async getUpdates(params: GetUpdatesParams) {
 		const response = await this.#apiClient.request("/getUpdates", params);
-		const data = await this.#apiClient.parseJson<Update[]>(response);
+		const data = await this.#apiClient.parseResponse<Update[]>(response);
+		return data;
+	}
+
+	async sendMessage(params: SendMessageParams) {
+		const response = await this.#apiClient.request("/sendMessage", params);
+		const data = await this.#apiClient.parseResponse<Message>(response);
 		return data;
 	}
 }
