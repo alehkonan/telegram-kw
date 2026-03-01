@@ -5,7 +5,7 @@
 		"#*": "./*"
 	},
 	"scripts": {
-		"start": "node --experimental-strip-types app/index.ts"
+		"start": "node --env-file=.env --experimental-strip-types app/index.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.4",

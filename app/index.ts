@@ -1,5 +1,9 @@
-import { TelegramClient } from "#clients/telegram/TelegramClient.ts";
+import { getEnv } from "#config/env.ts";
+import { TelegramApi } from "#modules/telegram/TelegramApi.ts";
+import { TelegramApiClient } from "#modules/telegram/TelegramApiClient.ts";
+import { TelegramBot } from "#modules/telegram/TelegramBot.ts";
 
-const telegramClient = new TelegramClient();
+const apiClient = new TelegramApiClient(getEnv("TG_BOT_TOKEN"));
+export const telegramBot = new TelegramBot(new TelegramApi(apiClient));
 
-telegramClient.start();
+telegramBot.start();
