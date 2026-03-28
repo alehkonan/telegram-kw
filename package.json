@@ -5,10 +5,13 @@
 		"#*": "./*"
 	},
 	"scripts": {
-		"start": "node --env-file=.env --experimental-strip-types app/index.ts"
+		"start": "node --env-file=.env --experimental-strip-types app/index.ts",
+		"lint": "oxlint",
+		"format": "oxfmt"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.4.4",
-		"@types/node": "22.15.35"
+		"@types/node": "22.15.35",
+		"oxfmt": "0.42.0",
+		"oxlint": "1.57.0"
 	}
 }

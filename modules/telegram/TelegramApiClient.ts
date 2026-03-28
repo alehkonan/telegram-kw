@@ -12,10 +12,7 @@ export class TelegramApiClient {
 		return `${this.#apiUrl}/bot${this.#token}`;
 	}
 
-	async request<Params extends object>(
-		endpoint: `/${string}`,
-		params?: Params,
-	) {
+	async request<Params extends object>(endpoint: `/${string}`, params?: Params) {
 		const response = await fetch(`${this.baseUrl}${endpoint}`, {
 			method: "POST",
 			headers: {

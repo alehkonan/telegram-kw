@@ -31,11 +31,7 @@ export type SendMessageParams = {
 	/** Unique identifier of the message effect to be added to the message; for private chats only */
 	message_effect_id?: string;
 	/** Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user */
-	reply_markup?:
-		| InlineKeyboardMarkup
-		| ReplyKeyboardMarkup
-		| ReplyKeyboardRemove
-		| ForceReply;
+	reply_markup?: InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove | ForceReply;
 };
 
 export type Update = {

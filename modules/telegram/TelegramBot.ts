@@ -30,9 +30,7 @@ export class TelegramBot {
 
 			if (response.ok) {
 				this.#lastUpdateId = response.result.at(-1)?.update_id;
-				Promise.all(
-					response.result.map((update) => this.#handleUpdate(update)),
-				);
+				Promise.all(response.result.map((update) => this.#handleUpdate(update)));
 			} else {
 				warn(`Can not get updates. Reason: ${response.description}`);
 			}

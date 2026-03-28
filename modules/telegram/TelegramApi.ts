@@ -1,11 +1,5 @@
 import type { TelegramApiClient } from "./TelegramApiClient.ts";
-import type {
-	GetUpdatesParams,
-	Message,
-	SendMessageParams,
-	Update,
-	User,
-} from "./types.ts";
+import type { GetUpdatesParams, Message, SendMessageParams, Update, User } from "./types.ts";
 
 export class TelegramApi {
 	#apiClient: TelegramApiClient;
